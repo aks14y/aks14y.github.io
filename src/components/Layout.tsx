@@ -22,7 +22,7 @@ export default function Layout({
         <meta name="theme-color" content="#07090f" />
       </Head>
       <Navbar />
-      <main className="mx-auto max-w-5xl px-6">{children}</main>
+      <main className="mx-auto max-w-7xl px-6 lg:px-10">{children}</main>
       <footer className="py-10 text-center font-mono text-xs text-slate-500">
         © {new Date().getFullYear()} {profile.name} · Built with Next.js &amp; Tailwind CSS
       </footer>

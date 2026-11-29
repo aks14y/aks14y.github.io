@@ -7,7 +7,7 @@ export default function Skills() {
       <h2 className="section-title">
         <span className="font-mono text-accent">02.</span> Skills
       </h2>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((g, i) => (
           <Reveal key={g.group} delay={i * 80}>
             <div className="card h-full p-6">

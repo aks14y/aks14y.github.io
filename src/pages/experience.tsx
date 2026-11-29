@@ -11,7 +11,7 @@ export default function ExperiencePage() {
       <section className="py-16">
         <h1 className="section-title">Experience</h1>
 
-        <div className="grid gap-8 md:grid-cols-[14rem_1fr]">
+        <div className="grid gap-8 md:grid-cols-[16rem_1fr] lg:gap-12">
           <div role="tablist" aria-label="Companies" className="flex gap-2 overflow-x-auto md:flex-col md:self-start md:sticky md:top-24">
             {experience.map((j, i) => (
               <button
@@ -60,7 +60,7 @@ export default function ExperiencePage() {
             {job.highlights.length > 0 && (
               <div>
                 <h3 className="mb-4 font-mono text-sm uppercase tracking-widest text-accent">Key contributions</h3>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {job.highlights.map((h, i) => (
                     <article key={h.title} className="card p-5">
                       <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>

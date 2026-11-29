@@ -54,7 +54,7 @@ export default function Hero() {
       </Reveal>
 
       <Reveal delay={150}>
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-400">{profile.summary}</p>
+        <p className="mt-8 max-w-3xl text-lg leading-relaxed text-slate-400">{profile.summary}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
           <span className="flex items-center gap-2">
             <HiOutlineLocationMarker className="text-accent" /> {profile.location}
