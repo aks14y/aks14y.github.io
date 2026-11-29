@@ -1,29 +1,30 @@
-import { nextui } from "@nextui-org/react";
-
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./src/**/*.{js,ts,jsx,tsx,mdx}",
-    "./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
-    extend: {},
-  },
-  darkMode: "false",
-  plugins: [
-    nextui({
-      themes: {
-        dark: {
-          layout: {}, // dark theme layout tokens
-          colors: {
-            primary: "#ccf381",
-            secondary: "#a3a3a3",
-            purple: "#0f172a",
-            white: "#ffffff",
-            black: "#000000",
-          }, // dark theme colors
-        },
+    extend: {
+      colors: {
+        ink: "#07090f",
+        panel: "#0d1220",
+        accent: "#ccf381",
+        accent2: "#7dd3fc",
       },
-    }),
-  ],
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
+      keyframes: {
+        float: {
+          "0%,100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-14px)" },
+        },
+        blink: { "50%": { opacity: "0" } },
+      },
+      animation: {
+        float: "float 8s ease-in-out infinite",
+        blink: "blink 1s step-end infinite",
+      },
+    },
+  },
+  plugins: [],
 };

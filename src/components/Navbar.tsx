@@ -1,69 +1,35 @@
-import {
-  Navbar as NextUiNavbar,
-  NavbarBrand,
-  NavbarContent,
-  NavbarMenu,
-  NavbarMenuItem,
-  NavbarMenuToggle,
-} from "@nextui-org/react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { useRouter } from "next/router";
 
-export const Navbar = () => {
-  const pathname = usePathname();
-  const menuItems = [
-    {
-      name: "Home",
-      route: "/",
-    },
-    {
-      name: "About",
-      route: "/about",
-    },
-    {
-      name: "Timeline",
-      route: "/timeline",
-    },
-  ];
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/experience", label: "Experience" },
+  { href: "/timeline", label: "Timeline" },
+  { href: "/tech-stack", label: "Tech Stack" },
+  { href: "/contact", label: "Contact" },
+];
 
+export default function Navbar() {
+  const { pathname } = useRouter();
   return (
-    <NextUiNavbar
-      maxWidth="full"
-      className="text-primary"
-      classNames={{
-        item: ["flex", "relative", "h-full", "items-center"],
-      }}
-    >
-      <NavbarContent justify="start">
-        <NavbarBrand>
-          <p className="text-inherit text-3xl">Akshay A</p>
-        </NavbarBrand>
-      </NavbarContent>
-
-      <NavbarContent justify="end">
-        <NavbarMenuToggle />
-      </NavbarContent>
-
-      <NavbarMenu className="bg-primary md:!h-1/2 md:w-1/4 md:ml-auto md:mr-12 p-12">
-        {menuItems.map((menu, idx) => (
-          <NavbarMenuItem key={idx}>
-            <Link
-              className={`font-bold leading-9
-                ${menu.route === pathname ? "text-secondary" : "text-purple"}
-              `}
-              href={menu.route}
-            >
-              {menu.name}
-            </Link>
-          </NavbarMenuItem>
-        ))}
-        <div className="pt-5 font-medium leading-10">
-          <p className="text-secondary">SAY HELLO</p>
-          <Link href="mailto:akshay4362847@gmail.com" className="text-purple">akshay4362847@gmail.com</Link>
-        </div>
-      </NavbarMenu>
-    </NextUiNavbar>
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-ink/70 backdrop-blur-lg">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 lg:px-10 py-4">
+        <Link href="/" className="shrink-0 font-mono text-lg font-bold text-accent">
+          {"<"}aks14y{" />"}
+        </Link>
+        <ul className="flex gap-4 overflow-x-auto text-sm sm:gap-8">
+          {links.map((l) => (
+            <li key={l.href} className="shrink-0">
+              <Link
+                href={l.href}
+                className={`transition hover:text-accent ${pathname === l.href ? "text-accent" : ""}`}
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}
