@@ -6,7 +6,7 @@ const links = [
   { href: "/experience", label: "Experience" },
   { href: "/timeline", label: "Timeline" },
   { href: "/tech-stack", label: "Tech Stack" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
