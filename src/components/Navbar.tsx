@@ -1,34 +1,34 @@
-import { profile } from "@/data/profile";
+import Link from "next/link";
+import { useRouter } from "next/router";
 
 const links = [
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#education", label: "Education" },
-  { href: "#contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/timeline", label: "Timeline" },
+  { href: "/tech-stack", label: "Tech Stack" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
+  const { pathname } = useRouter();
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-ink/70 backdrop-blur-lg">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#top" className="font-mono text-lg font-bold text-accent">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
+        <Link href="/" className="shrink-0 font-mono text-lg font-bold text-accent">
           {"<"}aks14y{" />"}
-        </a>
-        <ul className="hidden gap-8 text-sm sm:flex">
+        </Link>
+        <ul className="flex gap-4 overflow-x-auto text-sm sm:gap-8">
           {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="transition hover:text-accent">
+            <li key={l.href} className="shrink-0">
+              <Link
+                href={l.href}
+                className={`transition hover:text-accent ${pathname === l.href ? "text-accent" : ""}`}
+              >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
-        <a
-          href={`mailto:${profile.email}`}
-          className="rounded-full border border-accent/50 px-4 py-1.5 text-sm text-accent transition hover:bg-accent hover:text-ink"
-        >
-          Hire me
-        </a>
       </nav>
     </header>
   );

@@ -108,3 +108,60 @@ export const education = {
   detail: "CGPA: 8.23",
   period: "06/2021",
 };
+
+export const timeline = [
+  { date: "JUN 1999", title: "Hello world!", desc: "From Kochi, India, born and raised.", icon: "cake" },
+  { date: "MAY 2017", title: "Higher Secondary", desc: "Finished high school in the computer science stream. \"Hello world!\" looked interesting.", icon: "school" },
+  { date: "JUN 2021", title: "B.Tech in Information Technology", desc: "Graduated from Rajagiri School of Engineering and Technology with a CGPA of 8.23.", icon: "grad" },
+  { date: "JUL 2021", title: "Junior Frontend Developer at TechwareLab", desc: "Kicked off my professional journey: a Next.js recruiting portal, a hotel booking system built from scratch, a Storybook-documented MUI component library and testing for an ERP system.", icon: "js" },
+  { date: "JAN 2023", title: "Senior Software Engineer at Kalkitech", desc: "Moved into architecture-level frontend work: Single-spa micro-frontends, BACnet/IP lighting integrations and a full testing pyramid with Jest, Playwright and Appium.", icon: "react" },
+  { date: "NOW", title: "Kalki.io EIOT Platform", desc: "Building Module Federation micro-frontends, a shared platform layer and a React 19 + React Aria + Tailwind v4 design system, shipped via Docker and Jenkins.", icon: "layers" },
+  { date: "NOV 2026", title: "Portfolio revamp", desc: "A fresh look and up-to-date content, ready for new challenges and opportunities.", icon: "web" },
+];
+
+export type TreeNode = { name: string; children?: TreeNode[] };
+
+export const techTree: TreeNode = {
+  name: "Akshay",
+  children: [
+    {
+      name: "Frontend",
+      children: [
+        { name: "React", children: [{ name: "Next.js" }, { name: "React Aria" }, { name: "Storybook" }] },
+        { name: "Languages", children: [{ name: "TypeScript" }, { name: "JavaScript" }, { name: "HTML" }] },
+        { name: "Styling", children: [{ name: "Tailwind CSS" }, { name: "CSS/SCSS" }, { name: "MUI" }] },
+      ],
+    },
+    {
+      name: "Architecture",
+      children: [
+        { name: "Micro-frontends", children: [{ name: "Webpack 5 Module Federation" }, { name: "Single-spa" }] },
+        { name: "Design systems" },
+      ],
+    },
+    {
+      name: "Testing",
+      children: [
+        { name: "Unit & integration", children: [{ name: "React Testing Library" }, { name: "Jest" }] },
+        { name: "End-to-end", children: [{ name: "Playwright" }] },
+        { name: "Mobile", children: [{ name: "Appium" }] },
+      ],
+    },
+    {
+      name: "Data",
+      children: [
+        { name: "REST", children: [{ name: "Axios" }, { name: "RTK Query" }] },
+        { name: "GraphQL", children: [{ name: "Apollo Client" }] },
+      ],
+    },
+    {
+      name: "Tools",
+      children: [
+        { name: "Version control", children: [{ name: "Git" }, { name: "GitHub" }, { name: "GitLab" }] },
+        { name: "CI/CD & containers", children: [{ name: "Docker" }, { name: "Jenkins" }, { name: "Azure DevOps" }] },
+        { name: "API & design", children: [{ name: "Postman" }, { name: "Swagger" }, { name: "Figma" }] },
+        { name: "Quality & planning", children: [{ name: "ESLint" }, { name: "ClickUp" }] },
+      ],
+    },
+  ],
+};
