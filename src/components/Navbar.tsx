@@ -1,69 +1,35 @@
-import {
-  Navbar as NextUiNavbar,
-  NavbarBrand,
-  NavbarContent,
-  NavbarMenu,
-  NavbarMenuItem,
-  NavbarMenuToggle,
-} from "@nextui-org/react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import { profile } from "@/data/profile";
 
-export const Navbar = () => {
-  const pathname = usePathname();
-  const menuItems = [
-    {
-      name: "Home",
-      route: "/",
-    },
-    {
-      name: "About",
-      route: "/about",
-    },
-    {
-      name: "Timeline",
-      route: "/timeline",
-    },
-  ];
+const links = [
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
+  { href: "#contact", label: "Contact" },
+];
 
+export default function Navbar() {
   return (
-    <NextUiNavbar
-      maxWidth="full"
-      className="text-primary"
-      classNames={{
-        item: ["flex", "relative", "h-full", "items-center"],
-      }}
-    >
-      <NavbarContent justify="start">
-        <NavbarBrand>
-          <p className="text-inherit text-3xl">Akshay A</p>
-        </NavbarBrand>
-      </NavbarContent>
-
-      <NavbarContent justify="end">
-        <NavbarMenuToggle />
-      </NavbarContent>
-
-      <NavbarMenu className="bg-primary md:!h-1/2 md:w-1/4 md:ml-auto md:mr-12 p-12">
-        {menuItems.map((menu, idx) => (
-          <NavbarMenuItem key={idx}>
-            <Link
-              className={`font-bold leading-9
-                ${menu.route === pathname ? "text-secondary" : "text-purple"}
-              `}
-              href={menu.route}
-            >
-              {menu.name}
-            </Link>
-          </NavbarMenuItem>
-        ))}
-        <div className="pt-5 font-medium leading-10">
-          <p className="text-secondary">SAY HELLO</p>
-          <Link href="mailto:akshay4362847@gmail.com" className="text-purple">akshay4362847@gmail.com</Link>
-        </div>
-      </NavbarMenu>
-    </NextUiNavbar>
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-ink/70 backdrop-blur-lg">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <a href="#top" className="font-mono text-lg font-bold text-accent">
+          {"<"}aks14y{" />"}
+        </a>
+        <ul className="hidden gap-8 text-sm sm:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="transition hover:text-accent">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={`mailto:${profile.email}`}
+          className="rounded-full border border-accent/50 px-4 py-1.5 text-sm text-accent transition hover:bg-accent hover:text-ink"
+        >
+          Hire me
+        </a>
+      </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}
