@@ -37,7 +37,7 @@ function useTyped(words: string[]) {
 export default function Hero() {
   const typed = useTyped(profile.typed);
   return (
-    <section id="top" className="relative flex min-h-[88vh] flex-col justify-center py-20">
+    <section id="top" className="relative flex min-h-[80vh] flex-col justify-center py-20">
       <div className="pointer-events-none absolute -right-10 top-10 h-72 w-72 animate-float rounded-full bg-accent/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-10 left-0 h-60 w-60 animate-float rounded-full bg-accent2/10 blur-3xl [animation-delay:-4s]" />
 
