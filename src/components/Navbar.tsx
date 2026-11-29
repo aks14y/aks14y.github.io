@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/#experience", label: "Experience" },
+  { href: "/experience", label: "Experience" },
   { href: "/timeline", label: "Timeline" },
   { href: "/tech-stack", label: "Tech Stack" },
   { href: "/#contact", label: "Contact" },

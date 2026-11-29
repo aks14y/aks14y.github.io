@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail, HiOutlineLocationMarker } from "react-icons/hi";
 import { profile, stats } from "@/data/profile";
@@ -65,12 +66,12 @@ export default function Hero() {
       </Reveal>
 
       <Reveal delay={300} className="mt-10 flex flex-wrap items-center gap-4">
-        <a
-          href="#experience"
+        <Link
+          href="/experience"
           className="rounded-full bg-accent px-6 py-3 font-semibold text-ink transition hover:brightness-110"
         >
           View my work
-        </a>
+        </Link>
         <a
           href={profile.links.github}
           target="_blank"
