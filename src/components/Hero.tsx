@@ -44,7 +44,7 @@ export default function Hero() {
       <Reveal>
         <p className="mb-4 font-mono text-sm text-accent">Hi, my name is</p>
         <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-7xl">
-          {profile.name}
+          {profile.displayName}
           <span className="text-accent">.</span>
         </h1>
         <h2 className="mt-3 bg-gradient-to-r from-accent to-accent2 bg-clip-text text-2xl font-bold text-transparent sm:text-4xl">

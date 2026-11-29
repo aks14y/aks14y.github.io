@@ -1,5 +1,6 @@
 export const profile = {
   name: "Akshay Kumar A",
+  displayName: "Akshay A",
   role: "Senior Software Engineer · Frontend",
   location: "Bengaluru, India",
   email: "akshay.ajith9906@gmail.com",
