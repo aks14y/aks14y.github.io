@@ -78,37 +78,6 @@ export const experience = [
   },
 ];
 
-export const skills: { group: string; items: string[] }[] = [
-  {
-    group: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS/SCSS", "Tailwind CSS", "React Aria", "MUI", "Storybook"],
-  },
-  {
-    group: "Architecture",
-    items: ["Webpack 5 Module Federation", "Single-spa", "Micro-frontends", "Design systems"],
-  },
-  {
-    group: "Testing",
-    items: ["React Testing Library", "Jest", "Playwright", "Appium"],
-  },
-  {
-    group: "Data",
-    items: ["REST", "RTK Query", "Axios", "GraphQL", "Apollo Client"],
-  },
-  {
-    group: "Tools",
-    items: ["Git", "GitHub", "GitLab", "Docker", "Jenkins", "Azure DevOps", "Postman", "Swagger", "ESLint", "Figma", "ClickUp"],
-  },
-];
-
-export const education = {
-  school: "Rajagiri School of Engineering and Technology",
-  location: "Kerala, India",
-  degree: "Bachelor of Technology in Information Technology",
-  detail: "CGPA: 8.23",
-  period: "06/2021",
-};
-
 export const timeline = [
   { date: "JUN 1999", title: "Hello world!", desc: "From Kochi, India, born and raised.", icon: "cake" },
   { date: "MAY 2017", title: "Higher Secondary", desc: "Finished high school in the computer science stream. \"Hello world!\" looked interesting.", icon: "school" },
